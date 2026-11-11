@@ -1,4 +1,4 @@
-$schema: https://taskfile.dev/schema.json
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 
 includes:
@@ -89,6 +89,10 @@ tasks:
   fmt:
     cmds:
       - dprint fmt
+
+  check:
+    cmds:
+      - pnpm dlx @lintel/lintel@0.0.19 validate --verbose '**/*.yaml' '**/*.yml' '**/*.json' '**/*.jsonc'
 
   init:
     prompt: This is a dangerous command... Do you want to continue?
