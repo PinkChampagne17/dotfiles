@@ -42,7 +42,7 @@ tasks:
     cmds:
       - pnpm dlx skills remove --global --all
       - >-
-        pnpm dlx skills add mattpocock/skills --yes --global --agent universal claude-code
+        pnpm dlx skills add mattpocock/skills --yes --global --agent universal claude-code antigravity
         -s batch-grill-me
         -s code-review
         -s domain-modeling
@@ -54,7 +54,7 @@ tasks:
         -s writing-for-agents
         -s wait-what
         -s wayfinder
-      - pnpm dlx skills add p-toy-factory/anti-pua --yes --global --agent universal claude-code -s '*'
+      - pnpm dlx skills add p-toy-factory/anti-pua --yes --global --agent universal claude-code antigravity -s '*'
       # cursor/plugins skills. One call per source, so the mapping lives here.
       # Convention: a skill I did not ask for stays in this block with the skill that needs it.
       # Explicit: interrogate, principle-test-behavior-not-implementation, reflect, sharpen, statechart.
@@ -69,7 +69,7 @@ tasks:
       #   create-formal-verification-skill, maintain-formal-verification-skill
       #     -> companion of statechart, they read TLA+ results with /statechart
       - >-
-        pnpm dlx skills add https://github.com/cursor/plugins/tree/main --yes --global --agent universal claude-code
+        pnpm dlx skills add https://github.com/cursor/plugins/tree/main --yes --global --agent universal claude-code antigravity
         -s interrogate
         -s principle-test-behavior-not-implementation
         -s reflect
@@ -85,7 +85,7 @@ tasks:
         -s principle-encode-lessons-in-structure
         -s create-formal-verification-skill
         -s maintain-formal-verification-skill
-      - pnpm dlx skills add ./skills --yes --global --agent universal claude-code -s '*'
+      - pnpm dlx skills add ./skills --yes --global --agent universal claude-code antigravity -s '*'
 
   fmt:
     cmds:
