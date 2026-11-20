@@ -247,7 +247,7 @@
             },
           },
           "limit": {
-            "context": 1050000,
+            "context": 1000000,
             "output": 128000,
           },
           "capabilities": {
@@ -307,9 +307,9 @@
     //   min(input limit - buffer, limit.context - max(output reserve, buffer))
     // The output reserve is capped at 32000. All models here use
     // limit.context = 1000000 and have no explicit input limit, so
-    // buffer = 808000 keeps the trigger at ~192k.
+    // buffer = 744000 keeps the trigger at ~256k.
     // Caveat: buffer is global, so a model with a different limit.context
-    // shifts the trigger (e.g. a 2M window would trigger at 1192000).
-    "buffer": 808000,
+    // shifts the trigger (e.g. a 2M window would trigger at 1256000).
+    "buffer": 744000,
   },
 }
