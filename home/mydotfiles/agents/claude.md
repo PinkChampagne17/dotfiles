@@ -1,0 +1,1 @@
+- Delegate explorer tasks to the built-in `Explore` sub-agent. Prefer `haiku` for its `model` parameter.
