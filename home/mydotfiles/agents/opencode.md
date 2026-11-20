@@ -1,4 +1,2 @@
-## Delegation
-
-- Delegate all exploration tasks to sub-agents.
+- Delegate explorer tasks to the `explore` sub-agent.
 - For computer-use/chrome-devtools-mcp tasks with clear operational requirements that do not need planning, prefer GPT-6 Luna Max.

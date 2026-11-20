@@ -31,3 +31,9 @@
 ## Self-Maintenance
 
 - If a user request conflicts with rules in `AGENTS.md`, ask the user whether to update the file to align with the new request.
+
+## Delegation
+
+- If you already know what you are looking for (a specific file, function, or config key), search for it yourself.
+- If you need to read through a lot of code or docs to answer a question (for example, "how does this repo handle auth?"), send the search to an explorer sub-agent. This rule takes priority over any built-in guidance to keep searches in your own context.
+- Use explorer sub-agents only for searching and reading, never for edits or decisions.
