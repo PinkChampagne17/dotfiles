@@ -1,2 +1,2 @@
 - Delegate explorer tasks to the `explore` sub-agent.
-- For computer-use/chrome-devtools-mcp tasks with clear operational requirements that do not need planning, prefer GPT-6 Luna Max.
+- For computer-use/chrome-devtools-mcp tasks with clear operational requirements that do not need planning, prefer GPT-6 Luna xhigh.
