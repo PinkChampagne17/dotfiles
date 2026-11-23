@@ -54,16 +54,15 @@ tasks:
         -s writing-for-agents
         -s wait-what
         -s wayfinder
-      - pnpm dlx skills add p-toy-factory/anti-pua --yes --global --agent universal claude-code antigravity -s '*'
       # cursor/plugins skills. One call per source, so the mapping lives here.
       # Convention: a skill I did not ask for stays in this block with the skill that needs it.
-      # Explicit: interrogate, principle-test-behavior-not-implementation, reflect, sharpen, statechart.
+      # Explicit: interrogate, principle-test-behavior-not-implementation, reflect, sharpen, statechart, swarm.
       # Indirect, in the same order as the -s lines below:
       #   arena, in-your-own-words -> interrogate
       #   principle-laziness-protocol, principle-prove-it-works,
       #   principle-redesign-from-first-principles,
       #   principle-separate-before-serializing-shared-state,
-      #   poteto-mode -> arena, and reflect, for its Subagents section only.
+      #   poteto-mode -> arena, reflect, and swarm, for its Subagents section only.
       #     Its other routes cite about 34 pstack skills that are not installed.
       #   principle-encode-lessons-in-structure -> reflect
       #   create-formal-verification-skill, maintain-formal-verification-skill
@@ -75,6 +74,7 @@ tasks:
         -s reflect
         -s sharpen
         -s statechart
+        -s swarm
         -s arena
         -s in-your-own-words
         -s principle-laziness-protocol
