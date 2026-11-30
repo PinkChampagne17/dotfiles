@@ -1,9 +1,14 @@
+# Shared source files consumed via templates or cross-platform symlinks only.
+mydotfiles/agents
+mydotfiles/nu/config.nu
+mydotfiles/nu/env.nu
+mydotfiles/zed
+
 {{- if eq .chezmoi.os "windows" }}
 .config/zed
 {{- else }}
 .wslconfig
 AppData
-mydotfiles/windows
 winget-export.json
 {{- end }}
 
