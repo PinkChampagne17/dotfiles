@@ -32,7 +32,17 @@ tasks:
 
   apply:
     cmds:
-      - chezmoi apply -v
+      - platforms: [windows]
+        cmd: sudo chezmoi apply --mode=symlink -v
+      - platforms: [darwin, linux]
+        cmd: chezmoi apply --mode=symlink -v
+
+  migrate-symlink-mode:
+    cmds:
+      - platforms: [darwin, linux]
+        cmd: sh ./scripts/migrate-symlink-mode.sh {{.CLI_ARGS}}
+      - platforms: [windows]
+        cmd: powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/windows/migrate-symlink-mode.ps1 {{.CLI_ARGS}}
 
   apply-npm-config:
     cmds:

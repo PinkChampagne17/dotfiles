@@ -30,6 +30,7 @@ Install `chezmoi` and `task` with your package manager:
   winget install Task.Task
   # or: scoop install chezmoi task
   ```
+  > **Note (Windows Symlinks)**: `task apply` runs `sudo chezmoi apply --mode=symlink -v` to create symlinks, which assumes Windows `sudo` is enabled (**Settings → System → For developers → Enable sudo**, or `gsudo`). To run `chezmoi apply` directly without elevation, enable Windows **Developer Mode** instead.
 - **NixOS and Linux**:
   ```bash
   nix-env -iA nixpkgs.chezmoi nixpkgs.go-task
@@ -45,7 +46,29 @@ chezmoi init git@github.com:PinkChampagne17/dotfiles.git
 task init
 ```
 
-> **Note**: `task init` opens `~/.config/chezmoi/chezmoi.toml` to configure local template variables (such as Git identities and API keys). It then applies configurations and installs skills.
+> **Note**:
+>
+> - `task init` opens `~/.config/chezmoi/chezmoi.toml` to configure local template variables (such as Git identities and API keys), then applies configurations and installs skills.
+> - This repository uses chezmoi's native symlink mode (`mode = "symlink"`): static files in `home/` are applied as symlinks so edits take effect immediately, while `.tmpl` files are rendered as regular files. On Windows, `task apply` invokes `sudo chezmoi apply --mode=symlink -v`.
+
+### 3. Migrating an Existing Machine
+
+If this machine was initialized before `mode = "symlink"` was enabled, do **not** run `chezmoi init` blindly (it would overwrite local `[data]` variables in `~/.config/chezmoi/chezmoi.toml`). Instead, run:
+
+```bash
+# Preview changes first
+task migrate-symlink-mode -- --dry-run
+
+# Apply the migration
+task migrate-symlink-mode
+```
+
+The migration script performs four steps safely:
+
+1. Backs up `~/.config/chezmoi/chezmoi.toml` and sets `mode = "symlink"` while preserving local `[data]` and permissions.
+2. Syncs `chezmoi`'s `configState` template SHA-256 hash so config-template drift warnings stop.
+3. Applies dotfiles in symlink mode (`chezmoi apply --mode=symlink -v`, or with `sudo` on Windows).
+4. Removes obsolete legacy copies under `~/mydotfiles/` while preserving any non-empty directories.
 
 ---
 
@@ -71,5 +94,5 @@ task init
 - `home/`: Managed configuration files and templates applied to `$HOME`
 - `configs/`: System package manifests and dump scripts (such as Brewfile)
 - `nixos/`: NixOS flake configuration and tasks
-- `scripts/`: Platform scripts and helpers (including the macOS [Zed Memory Watchdog](scripts/macos/zed-memory-watchdog/README.md))
+- `scripts/`: Setup, package export/import, migration helpers, and platform scripts (including the macOS [Zed Memory Watchdog](scripts/macos/zed-memory-watchdog/README.md))
 - `taskfile.yml`: Root automation task definitions
