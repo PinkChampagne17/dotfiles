@@ -9,6 +9,13 @@
 // custom settings, run the `zed: Open Default Settings` command
 // from the command palette
 {
+  "cursor_animation": {
+    "enabled": true
+  },
+  "minimap": {
+    "show": "auto"
+  },
+  "on_last_window_closed": "quit_app",
   "cli_default_open_behavior": "existing_window",
   "project_panel": {
     "dock": "left"
