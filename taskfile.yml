@@ -25,7 +25,10 @@ tasks:
 
   apply:
     cmds:
-      - chezmoi apply -v
+      - platforms: [windows]
+        cmd: sudo chezmoi apply --mode=symlink -v
+      - platforms: [darwin, linux]
+        cmd: chezmoi apply --mode=symlink -v
 
   apply-npm-config:
     cmds:

@@ -3,10 +3,12 @@
   "includes": [
     "**/*.{md,json,jsonc,toml,yaml,yml,nix,sh}",
     "home/dot_bashrc",
+    "home/dot_zprofile",
+    "home/dot_zshrc",
   ],
   "excludes": ["./via/**"],
   "shfmt": {
-    "associations": ["home/dot_bashrc"],
+    "associations": ["home/dot_bashrc", "home/dot_zprofile", "home/dot_zshrc"],
   },
   "plugins": [
     "https://plugins.dprint.dev/alejandra-0.1.0.wasm",
