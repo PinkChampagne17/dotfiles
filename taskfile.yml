@@ -56,7 +56,7 @@ tasks:
         -s wayfinder
       # cursor/plugins skills. One call per source, so the mapping lives here.
       # Convention: a skill I did not ask for stays in this block with the skill that needs it.
-      # Explicit: interrogate, principle-test-behavior-not-implementation, reflect, sharpen, statechart, swarm.
+      # Explicit: interrogate, principle-test-behavior-not-implementation, reflect, reframe, sharpen, statechart, swarm.
       # Indirect, in the same order as the -s lines below:
       #   arena, in-your-own-words -> interrogate
       #   principle-laziness-protocol, principle-prove-it-works,
@@ -72,6 +72,7 @@ tasks:
         -s interrogate
         -s principle-test-behavior-not-implementation
         -s reflect
+        -s reframe
         -s sharpen
         -s statechart
         -s swarm
@@ -85,6 +86,7 @@ tasks:
         -s principle-encode-lessons-in-structure
         -s create-formal-verification-skill
         -s maintain-formal-verification-skill
+      - pnpm dlx skills add GoogleChrome/modern-web-guidance --yes --global --agent universal claude-code antigravity -s '*'
       - pnpm dlx skills add ./skills --yes --global --agent universal claude-code antigravity -s '*'
 
   fmt:
