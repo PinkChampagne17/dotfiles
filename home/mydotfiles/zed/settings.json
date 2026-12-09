@@ -19,6 +19,7 @@
     "show": "auto"
   },
   "on_last_window_closed": "quit_app",
+  "restore_on_startup": "last_workspace",
   "cli_default_open_behavior": "existing_window",
   "project_panel": {
     "dock": "left"
