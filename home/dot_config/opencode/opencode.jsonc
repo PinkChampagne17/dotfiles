@@ -44,6 +44,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
           "compatibility": { "cacheFormat": "anthropic" },
         },
@@ -66,6 +70,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
           "compatibility": { "cacheFormat": "anthropic" },
         },
@@ -88,6 +96,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
           "compatibility": { "cacheFormat": "anthropic" },
         },
@@ -109,6 +121,10 @@
             "tools": true,
             "input": ["text", "image"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["none", "low", "high", "max"],
+            },
           },
         },
         "gemini-4-carbon": {
@@ -129,6 +145,10 @@
             "tools": true,
             "input": ["text", "image", "pdf", "video"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high"],
+            },
           },
         },
         "gemini-4-neon": {
@@ -149,6 +169,10 @@
             "tools": true,
             "input": ["text", "image", "pdf", "video"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh"],
+            },
           },
         },
         "gpt-6.1-sol": {
@@ -170,6 +194,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6.1-sol-fast": {
@@ -191,6 +219,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6.1-terra": {
@@ -212,6 +244,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6.1-terra-fast": {
@@ -233,6 +269,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6-astra": {
@@ -254,6 +294,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6-luna": {
@@ -275,6 +319,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
         "gpt-6-luna-fast": {
@@ -296,6 +344,10 @@
             "tools": true,
             "input": ["text", "image", "pdf"],
             "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
+            },
           },
         },
       },
