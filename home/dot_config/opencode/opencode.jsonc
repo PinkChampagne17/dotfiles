@@ -312,4 +312,12 @@
     // shifts the trigger (e.g. a 2M window would trigger at 1256000).
     "buffer": 744000,
   },
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": ["pnpm", "dlx", "chrome-devtools-mcp@latest", "--isolated"],
+      },
+    },
+  },
 }
