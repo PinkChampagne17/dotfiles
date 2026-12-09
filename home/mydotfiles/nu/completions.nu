@@ -22,9 +22,9 @@ if ($nu.os-info.name == "windows") {
 } else {
 	if ($nu.os-info.name == "linux") {
 		source ~/mydotfiles/nu/nu_scripts/custom-completions/auto-generate/completions/flatpak.nu
+		source ~/mydotfiles/nu/nu_scripts/custom-completions/nix/nix-completions.nu
 	}
 	source ~/mydotfiles/nu/nu_scripts/custom-completions/less/less-completions.nu
 	source ~/mydotfiles/nu/nu_scripts/custom-completions/nano/nano-completions.nu
-	source ~/mydotfiles/nu/nu_scripts/custom-completions/nix/nix-completions.nu
 	# source ~/mydotfiles/nu/nu_scripts/custom-completions/yarn/yarn-v4-completions.nu
 }
