@@ -9,6 +9,9 @@
 // custom settings, run the `zed: Open Default Settings` command
 // from the command palette
 {
+  "sticky_scroll": {
+    "enabled": true
+  },
   "cursor_animation": {
     "enabled": true
   },
