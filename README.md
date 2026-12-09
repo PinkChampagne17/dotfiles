@@ -53,8 +53,10 @@ task init
 
 | Command               | Description                                                          |
 | --------------------- | -------------------------------------------------------------------- |
-| `task` / `task apply` | Apply chezmoi changes, sync npm config, and install skills           |
+| `task` / `task apply` | Apply chezmoi changes, sync npm config, skills, and launchd agents   |
 | `task init`           | Run initial setup (edit config, install dependencies, and apply)     |
+| `task launchd:sync`   | _(macOS only)_ Clean and reinstall repo-managed `launchd` agents     |
+| `task launchd:clean`  | _(macOS only)_ Unload and remove repo-managed `launchd` agents       |
 | `task os:ut`          | Upgrade system packages (Brew) and proto toolchains                  |
 | `task os:clean`       | Clean package caches (Brew / Scoop, proto, pnpm) and agent worktrees |
 | `task nixos:routine`  | _(NixOS only)_ Update Nix channels, collect garbage, and rebuild     |
@@ -69,4 +71,5 @@ task init
 - `home/`: Managed configuration files and templates applied to `$HOME`
 - `configs/`: System package manifests and dump scripts (such as Brewfile)
 - `nixos/`: NixOS flake configuration and tasks
+- `scripts/`: Platform scripts and helpers (including the macOS [Zed Memory Watchdog](scripts/macos/zed-memory-watchdog/README.md))
 - `taskfile.yml`: Root automation task definitions

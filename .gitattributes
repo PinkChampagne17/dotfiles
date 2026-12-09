@@ -1,6 +1,7 @@
 # `.nu` is ambiguous between Nu and Nushell; this repository uses Nushell.
 *.nu linguist-language=Nushell
 *.mdc linguist-language=Markdown
+*.plist.tmpl linguist-language=XML
 
 # Extensionless files with unambiguous script or template content.
 home/dot_bashrc linguist-language=Shell

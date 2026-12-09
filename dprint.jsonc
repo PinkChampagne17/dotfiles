@@ -4,7 +4,7 @@
     "**/*.{md,json,jsonc,toml,yaml,yml,nix,sh}",
     "home/dot_bashrc",
   ],
-  "excludes": ["./via/**"],
+  "excludes": ["./via/**", "**/node_modules/**", "**/pnpm-lock.yaml"],
   "shfmt": {
     "associations": ["home/dot_bashrc"],
   },

@@ -5,10 +5,16 @@ includes:
   configs:
     taskfile: ./configs/taskfile.yml
     dir: ./configs
+  launchd:
+    taskfile: ./scripts/macos/launchd/taskfile.yml
+    dir: ./scripts/macos/launchd
   nixos:
     taskfile: ./nixos/taskfile.yml
     dir: ./nixos
   os: ./os.taskfile.yml
+  zed-watchdog:
+    taskfile: ./scripts/macos/zed-memory-watchdog/taskfile.yml
+    dir: ./scripts/macos/zed-memory-watchdog
 
 vars:
   HOME_DIR: '{{if eq OS "windows"}}{{.USERPROFILE}}{{else}}{{.HOME}}{{end}}'
@@ -22,6 +28,7 @@ tasks:
       - task: apply
       - task: apply-npm-config
       - task: skills
+      - task: launchd:sync
 
   apply:
     cmds:
