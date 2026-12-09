@@ -28,10 +28,6 @@
 - When you force-push, always use `git push --force-with-lease` instead of `git push --force`.
 - When you create a commit, add the agent as a co-author in the commit message.
 
-## Self-Maintenance
-
-- If a user request conflicts with rules in `AGENTS.md`, ask the user whether to update the file to align with the new request.
-
 ## Delegation
 
 - If you already know what you are looking for (a specific file, function, or config key), search for it yourself.
