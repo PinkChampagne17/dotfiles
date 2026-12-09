@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  test:
+    desc: Typecheck and run unit tests for zed-memory-watchdog
+    platforms: [darwin]
+    cmds:
+      - pnpm run typecheck
+      - pnpm test
+
+  dry-run:
+    desc: Run zed-memory-watchdog once in dry-run mode
+    platforms: [darwin]
+    cmds:
+      - pnpm run dry-run

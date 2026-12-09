@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  sync:
+    desc: Clean stale repo-managed launchd agents (preserving runtime state) and reinstall declared agents
+    platforms: [darwin]
+    cmds:
+      - bash ./clean.sh --keep-state
+      - task: install
+
+  clean:
+    desc: Unload and remove all repo-managed launchd agents and runtime temp files
+    platforms: [darwin]
+    cmds:
+      - bash ./clean.sh
+
+  install:
+    desc: Install dependencies and load declared launchd agents
+    platforms: [darwin]
+    cmds:
+      - pnpm --dir ../zed-memory-watchdog install --frozen-lockfile
+      - bash ./install.sh
