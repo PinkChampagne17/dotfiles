@@ -152,6 +152,30 @@
             },
           },
         },
+        "gemini-4-hydrogen": {
+          "modelID": "google/gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cache": {
+              "read": 0.075,
+            },
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 1000000,
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image", "pdf", "video"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high", "xhigh"],
+            },
+          },
+        },
         "gemini-4-neon": {
           "modelID": "google/gemini-4-neon",
           "name": "Gemini 4 Neon",
