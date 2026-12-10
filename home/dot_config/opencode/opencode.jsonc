@@ -22,6 +22,7 @@
       "settings": {
         "apiKey": "{env:OPENAI_API_KEY}",
         "baseURL": "{env:OPENAI_BASE_URL}",
+        "encoding": "zstd",
       },
       // AI Gateway model catalog: https://ai-gateway.vercel.sh/v1/models
       "models": {
