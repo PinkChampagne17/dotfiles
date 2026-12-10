@@ -1,2 +1,2 @@
-- Delegate explorer tasks to the `explore` sub-agent.
+- Delegate explorer tasks to the `explore` sub-agent: use its default model only for text-only tasks with no visual content; for non-text explorer tasks, prefer Gemini 4 Hydrogen high.
 - For computer-use/chrome-devtools-mcp tasks with clear operational requirements that do not need planning, prefer GPT-6 Luna xhigh.
