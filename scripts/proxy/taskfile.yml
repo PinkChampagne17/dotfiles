@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  test:
+    desc: Typecheck and run unit tests for proxy override
+    cmds:
+      - pnpm run typecheck
+      - pnpm run test
+
+  verify:
+    desc: Typecheck and run live Clash Party / Mihomo verification
+    cmds:
+      - pnpm run typecheck
+      - pnpm run verify

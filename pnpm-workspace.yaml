@@ -1,0 +1,12 @@
+packages:
+  - "scripts/macos/*"
+  - "scripts/proxy"
+
+catalog:
+  "@effect/platform-node": 4.2.1
+  "@types/node": ^26.6.11
+  effect: ^4.2.1
+  typescript: ^7.0.2
+  undici: ^8.0.0
+  valibot: ^1.0.0
+  yaml: ^2.7.0

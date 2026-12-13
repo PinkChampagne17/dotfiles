@@ -12,6 +12,9 @@ includes:
     taskfile: ./nixos/taskfile.yml
     dir: ./nixos
   os: ./os.taskfile.yml
+  proxy:
+    taskfile: ./scripts/proxy/taskfile.yml
+    dir: ./scripts/proxy
   zed-watchdog:
     taskfile: ./scripts/macos/zed-memory-watchdog/taskfile.yml
     dir: ./scripts/macos/zed-memory-watchdog

@@ -4,22 +4,65 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@effect/platform-node':
+      specifier: 4.2.1
+      version: 4.2.1
+    '@types/node':
+      specifier: ^26.6.11
+      version: 26.6.12
+    effect:
+      specifier: ^4.2.1
+      version: 4.2.1
+    typescript:
+      specifier: ^7.0.2
+      version: 7.0.2
+    undici:
+      specifier: ^8.0.0
+      version: 8.14.1
+    valibot:
+      specifier: ^1.0.0
+      version: 1.6.0
+    yaml:
+      specifier: ^2.7.0
+      version: 2.9.1
+
 importers:
 
-  .:
+  scripts/macos/zed-memory-watchdog:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.2.1
+        specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1)(redis@6.4.0)
       effect:
-        specifier: ^4.2.1
+        specifier: 'catalog:'
         version: 4.2.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
-        version: 26.6.11
+        specifier: 'catalog:'
+        version: 26.6.12
       typescript:
-        specifier: ^7.0.2
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  scripts/proxy:
+    dependencies:
+      undici:
+        specifier: 'catalog:'
+        version: 8.14.1
+      valibot:
+        specifier: 'catalog:'
+        version: 1.6.0(typescript@7.0.2)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      typescript:
+        specifier: 'catalog:'
         version: 7.0.2
 
 packages:
@@ -73,8 +116,8 @@ packages:
     peerDependencies:
       '@redis/client': ^6.4.0
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
@@ -218,8 +261,16 @@ packages:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -230,13 +281,18 @@ packages:
       utf-8-validate:
         optional: true
 
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
 snapshots:
 
   '@effect/platform-node-shared@4.2.1(effect@4.2.1)':
     dependencies:
       '@types/ws': 8.18.2
       effect: 4.2.1
-      ws: 8.23.1
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -269,13 +325,13 @@ snapshots:
     dependencies:
       '@redis/client': 6.4.0
 
-  '@types/node@26.6.11':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
@@ -377,4 +433,10 @@ snapshots:
 
   undici@8.14.1: {}
 
-  ws@8.23.1: {}
+  valibot@1.6.0(typescript@7.0.2):
+    optionalDependencies:
+      typescript: 7.0.2
+
+  ws@8.23.2: {}
+
+  yaml@2.9.1: {}
