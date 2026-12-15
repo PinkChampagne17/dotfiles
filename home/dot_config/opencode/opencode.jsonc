@@ -6,9 +6,20 @@
     "title": {
       "model": "ai-gateway/gpt-6-luna",
     },
-    "explore": {
-      "model": "ai-gateway/deepseek-v4.1-flash-1017",
+    "general": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+      ],
     },
+    "explore": {
+      "model": "ai-gateway/gemini-4-hydrogen",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+      ],
+    },
+  },
+  "experimental": {
+    "subagent_depth": 2,
   },
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
