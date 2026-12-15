@@ -1,0 +1,33 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "secondary-shift-space": "editor::ShowSignatureHelp"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "secondary-i": "editor::ShowSignatureHelp"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "secondary-i": "editor::ShowCompletions"
+    }
+  },
+  {
+    "context": "Editor",
+    "unbind": {
+      "ctrl-space": "editor::ShowCompletions"
+    }
+  }
+]
