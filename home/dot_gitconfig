@@ -51,3 +51,5 @@
 	path = ~/.gitconfig_dynamic
 [includeIf "gitdir/i:~/workcode/"]
 	path = ~/.gitconfig_work
+[include]
+	path = ~/.gitconfig_local
