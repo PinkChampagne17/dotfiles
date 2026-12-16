@@ -1,0 +1,112 @@
+# Default code and config file types for Zed (dev.zed.Zed)
+# Each non-comment line is either a UTI or a file extension starting with ".".
+#
+# Intentionally excluded:
+# - .html / .htm (kept for Velja)
+# - .txt / public.plain-text
+# - .svg, .plist, .xml, .conf, .log
+
+# Base code and structured config UTIs
+public.source-code
+public.shell-script
+public.zsh-script
+public.bash-script
+public.python-script
+public.ruby-script
+public.c-source
+public.c-header
+public.c-plus-plus-source
+public.c-plus-plus-header
+public.swift-source
+com.sun.java-source
+com.netscape.javascript-source
+com.microsoft.typescript
+public.json
+public.yaml
+public.toml
+public.css
+org.iso.sql
+net.daringfireball.markdown
+
+# Web / JavaScript / TypeScript
+.js
+.jsx
+.mjs
+.cjs
+.ts
+.tsx
+.mts
+.cts
+.css
+.scss
+.sass
+.less
+.vue
+.svelte
+.astro
+.graphql
+.gql
+
+# Systems & backend languages
+.c
+.h
+.cc
+.cpp
+.cxx
+.hh
+.hpp
+.rs
+.go
+.mod
+.py
+.pyi
+.rb
+.erb
+.java
+.kt
+.kts
+.swift
+.cs
+.fs
+.ex
+.exs
+.erl
+.hs
+.lua
+.zig
+.dart
+.php
+.r
+.pl
+
+# Shell / Nix / build scripts
+.sh
+.zsh
+.bash
+.fish
+.nu
+.ps1
+.psm1
+.nix
+.mk
+.cmake
+
+# Structured config & docs
+.json
+.jsonc
+.json5
+.yaml
+.yml
+.toml
+.ini
+.env
+.editorconfig
+.md
+.mdx
+.rst
+.tmpl
+
+# Data & interface schemas
+.sql
+.prisma
+.proto

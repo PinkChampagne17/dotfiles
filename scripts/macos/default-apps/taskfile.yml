@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  apply:
+    desc: Set Zed as the default macOS application for code and config files
+    platforms: [darwin]
+    cmds:
+      - swift ./apply.swift {{.CLI_ARGS}}
+
+  check:
+    desc: Verify macOS default code file associations match zed-file-types.txt
+    platforms: [darwin]
+    cmds:
+      - swift ./apply.swift --check
