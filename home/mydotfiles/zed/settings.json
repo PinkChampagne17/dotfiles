@@ -9,6 +9,18 @@
 // custom settings, run the `zed: Open Default Settings` command
 // from the command palette
 {
+  "diff_view_style": "split",
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "cursor_animation": {
+    "enabled": true
+  },
+  "minimap": {
+    "show": "auto"
+  },
+  "on_last_window_closed": "quit_app",
+  "restore_on_startup": "last_workspace",
   "cli_default_open_behavior": "existing_window",
   "project_panel": {
     "dock": "left"
@@ -20,6 +32,8 @@
     "dock": "left"
   },
   "git_panel": {
+    "group_by": "staging",
+    "tree_view": true,
     "dock": "left"
   },
   "agent_ui_font_size": 16.0,
