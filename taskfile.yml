@@ -108,6 +108,7 @@ tasks:
         -s create-formal-verification-skill
         -s maintain-formal-verification-skill
       - pnpm dlx skills add GoogleChrome/modern-web-guidance --yes --global --agent universal claude-code antigravity -s '*'
+      - pnpm dlx skills add ast-grep/agent-skill --yes --global --agent universal claude-code antigravity -s '*'
       - pnpm dlx skills add ./skills --yes --global --agent universal claude-code antigravity -s '*'
 
   fmt:

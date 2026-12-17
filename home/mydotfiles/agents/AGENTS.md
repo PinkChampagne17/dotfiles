@@ -28,6 +28,11 @@
 - When you force-push, always use `git push --force-with-lease` instead of `git push --force`.
 - When you create a commit, add the agent as a co-author in the commit message.
 
+## Code Search
+
+- For syntax-aware or structural code search, default to `ast-grep` (load the `ast-grep` skill for rules, or `ast-grep-outline` for structural file maps).
+- Use plain-text search (`grep` / `ripgrep`) only when a plain-text search is explicitly needed.
+
 ## Delegation
 
 - If you already know what you are looking for (a specific file, function, or config key), search for it yourself.
