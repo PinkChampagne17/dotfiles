@@ -5,12 +5,9 @@ includes:
   configs:
     taskfile: ./configs/taskfile.yml
     dir: ./configs
-  default-apps:
-    taskfile: ./scripts/macos/default-apps/taskfile.yml
-    dir: ./scripts/macos/default-apps
-  launchd:
-    taskfile: ./scripts/macos/launchd/taskfile.yml
-    dir: ./scripts/macos/launchd
+  macos:
+    taskfile: ./scripts/macos/taskfile.yml
+    dir: ./scripts/macos
   nixos:
     taskfile: ./nixos/taskfile.yml
     dir: ./nixos
@@ -31,8 +28,7 @@ tasks:
       - task: apply
       - task: apply-npm-config
       - task: skills
-      - task: launchd:sync
-      - task: default-apps:apply
+      - task: macos:apply
 
   apply:
     cmds:

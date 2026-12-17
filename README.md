@@ -74,20 +74,20 @@ The migration script performs four steps safely:
 
 ## Daily Workflows
 
-| Command                   | Description                                                                            |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `task` / `task apply`     | Apply chezmoi changes, sync npm config, skills, launchd agents, and macOS default apps |
-| `task init`               | Run initial setup (edit config, install dependencies, and apply)                       |
-| `task default-apps:apply` | _(macOS only)_ Set Zed as the default app for code and config files                    |
-| `task default-apps:check` | _(macOS only)_ Verify macOS default code file associations                             |
-| `task launchd:sync`       | _(macOS only)_ Clean and reinstall repo-managed `launchd` agents                       |
-| `task launchd:clean`      | _(macOS only)_ Unload and remove repo-managed `launchd` agents                         |
-| `task os:ut`              | Upgrade system packages (Brew) and proto toolchains                                    |
-| `task os:clean`           | Clean package caches (Brew / Scoop, proto, pnpm) and agent worktrees                   |
-| `task nixos:routine`      | _(NixOS only)_ Update Nix channels, collect garbage, and rebuild                       |
-| `task fmt`                | Format config files with `dprint`                                                      |
-| `task check`              | Validate YAML, JSON, and JSONC files with Lintel                                       |
-| `task ocf`                | Open the chezmoi configuration file in `$EDITOR`                                       |
+| Command                         | Description                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| `task` / `task apply`           | Apply chezmoi changes, sync npm config, skills, launchd agents, and macOS default apps |
+| `task init`                     | Run initial setup (edit config, install dependencies, and apply)                       |
+| `task macos:apply`              | _(macOS only)_ Sync `launchd` agents and set Zed as the default app for code files     |
+| `task macos:default-apps:check` | _(macOS only)_ Verify macOS default code file associations                             |
+| `task macos:launchd:sync`       | _(macOS only)_ Clean and reinstall repo-managed `launchd` agents                       |
+| `task macos:launchd:clean`      | _(macOS only)_ Unload and remove repo-managed `launchd` agents                         |
+| `task os:ut`                    | Upgrade system packages (Brew) and proto toolchains                                    |
+| `task os:clean`                 | Clean package caches (Brew / Scoop, proto, pnpm) and agent worktrees                   |
+| `task nixos:routine`            | _(NixOS only)_ Update Nix channels, collect garbage, and rebuild                       |
+| `task fmt`                      | Format config files with `dprint`                                                      |
+| `task check`                    | Validate YAML, JSON, and JSONC files with Lintel                                       |
+| `task ocf`                      | Open the chezmoi configuration file in `$EDITOR`                                       |
 
 ---
 

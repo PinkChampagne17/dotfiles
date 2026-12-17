@@ -31,7 +31,7 @@ Zed restores open workspaces cleanly after a normal quit. A background restart r
 
 From the repository root:
 
-- `task launchd:sync`: Reload the `LaunchAgent` while keeping existing state and logs.
+- `task macos:launchd:sync`: Reload the `LaunchAgent` while keeping existing state and logs.
 - `task zed-watchdog:dry-run`: Run one check without quitting, relaunching, or notifying.
 - `task zed-watchdog:test`: Run TypeScript type checks and unit tests.
-- `task launchd:clean`: Unload and remove repo-managed `LaunchAgent` files and temp data.
+- `task macos:launchd:clean`: Unload and remove repo-managed `LaunchAgent` files and temp data.

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+includes:
+  default-apps:
+    taskfile: ./default-apps/taskfile.yml
+    dir: ./default-apps
+  launchd:
+    taskfile: ./launchd/taskfile.yml
+    dir: ./launchd
+
+tasks:
+  apply:
+    desc: Apply macOS launchd agents and default application associations
+    platforms: [darwin]
+    cmds:
+      - task: launchd:sync
+      - task: default-apps:apply
