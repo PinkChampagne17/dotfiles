@@ -105,6 +105,7 @@ tasks:
         -s maintain-formal-verification-skill
       - pnpm dlx skills add GoogleChrome/modern-web-guidance --yes --global --agent universal claude-code antigravity -s '*'
       - pnpm dlx skills add ast-grep/agent-skill --yes --global --agent universal claude-code antigravity -s '*'
+      - pnpm dlx skills add makenotion/skills --yes --global --agent universal claude-code antigravity -s notion-cli
       - pnpm dlx skills add ./skills --yes --global --agent universal claude-code antigravity -s '*'
 
   fmt:
