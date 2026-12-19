@@ -115,14 +115,14 @@
           },
           "compatibility": { "cacheFormat": "anthropic" },
         },
-        "deepseek-v4.1-flash-1017": {
-          "modelID": "deepseek/deepseek-v4.1-flash-1017",
-          "name": "DeepSeek V4.1 Flash 1017",
+        "deepseek-v4.1-flash-1214": {
+          "modelID": "deepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
           "cost": {
-            "input": 0.15,
-            "output": 0.6,
+            "input": 0.25,
+            "output": 1,
             "cache": {
-              "read": 0.015,
+              "read": 0.005,
             },
           },
           "limit": {
@@ -131,7 +131,7 @@
           },
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
+            "input": ["text", "image", "pdf"],
             "output": ["text"],
             "reasoning": {
               "supported": true,
