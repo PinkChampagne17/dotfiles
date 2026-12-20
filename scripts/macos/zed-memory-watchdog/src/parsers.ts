@@ -49,7 +49,9 @@ const HidIdleTimeSchema = Schema.Struct({
 });
 
 const decodeFootprintJson = Schema.decodeUnknownEffect(Schema.fromJsonString(FootprintJsonSchema));
-const decodeFrontmostAppJson = Schema.decodeUnknownEffect(Schema.fromJsonString(FrontmostAppSchema));
+const decodeFrontmostAppJson = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(FrontmostAppSchema),
+);
 const decodeHidIdleTimeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(HidIdleTimeSchema));
 
 export const parsePsOutput = (output: string): ReadonlyArray<ProcessEntry> => {
@@ -108,9 +110,7 @@ export const findZedProcessTreeFromPs = (
   const candidatePids = new Set(candidates.map((entry) => entry.pid));
   const rootCandidates = candidates.filter((entry) => !candidatePids.has(entry.ppid));
   const pool = EffectArray.isReadonlyArrayNonEmpty(rootCandidates) ? rootCandidates : candidates;
-  const mainEntry = pool.reduce((lowest, current) =>
-    current.pid < lowest.pid ? current : lowest
-  );
+  const mainEntry = pool.reduce((lowest, current) => (current.pid < lowest.pid ? current : lowest));
 
   const childrenByParent = Map.groupBy(entries, (entry) => entry.ppid);
   const allPids: EffectArray.NonEmptyReadonlyArray<number> = [
@@ -124,7 +124,7 @@ export const findZedProcessTreeFromPs = (
   });
 };
 
-export const parseFootprintJson = Effect.fnUntraced(function*(
+export const parseFootprintJson = Effect.fnUntraced(function* (
   jsonText: string,
   mainPid: number,
 ): Effect.fn.Return<Option.Option<FootprintMeasurement>, ParseError> {
@@ -168,7 +168,7 @@ export const parseFootprintJson = Effect.fnUntraced(function*(
   });
 });
 
-export const parseFrontmostAppJson = Effect.fnUntraced(function*(
+export const parseFrontmostAppJson = Effect.fnUntraced(function* (
   jsonText: string,
 ): Effect.fn.Return<FrontmostAppInfo, ParseError> {
   return yield* decodeFrontmostAppJson(jsonText).pipe(
@@ -181,7 +181,7 @@ export const parseFrontmostAppJson = Effect.fnUntraced(function*(
   );
 });
 
-export const parseHidIdleTimeJson = Effect.fnUntraced(function*(
+export const parseHidIdleTimeJson = Effect.fnUntraced(function* (
   jsonText: string,
 ): Effect.fn.Return<number, ParseError> {
   const parsed = yield* decodeHidIdleTimeJson(jsonText).pipe(

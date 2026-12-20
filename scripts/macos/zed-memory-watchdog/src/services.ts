@@ -28,7 +28,7 @@ export const WatchdogStateSchema = Schema.Struct({
   lastNotifyAtMs: Schema.NullOr(Schema.Finite),
 });
 
-export type WatchdogState = typeof WatchdogStateSchema["Type"];
+export type WatchdogState = (typeof WatchdogStateSchema)["Type"];
 
 export const EMPTY_WATCHDOG_STATE: WatchdogState = {
   lastRestartAtMs: null,
@@ -47,14 +47,14 @@ interface ExecResult {
 
 const COMMAND_TIMEOUT_MS = 10_000;
 
-const runCommandAllowNonZero = Effect.fn("runCommandAllowNonZero")(function*(
+const runCommandAllowNonZero = Effect.fn("runCommandAllowNonZero")(function* (
   command: string,
   args: ReadonlyArray<string>,
 ): Effect.fn.Return<ExecResult, CommandError, ChildProcessSpawner.ChildProcessSpawner> {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const commandLabel = `${command} ${args.join(" ")}`.trim();
 
-  return yield* Effect.gen(function*() {
+  return yield* Effect.gen(function* () {
     const handle = yield* spawner.spawn(ChildProcess.make(command, args));
     const [stdout, stderr, exitCode] = yield* Effect.all(
       [
@@ -83,7 +83,7 @@ const runCommandAllowNonZero = Effect.fn("runCommandAllowNonZero")(function*(
   );
 });
 
-const runCommand = Effect.fn("runCommand")(function*(
+const runCommand = Effect.fn("runCommand")(function* (
   command: string,
   args: ReadonlyArray<string>,
 ): Effect.fn.Return<string, CommandError, ChildProcessSpawner.ChildProcessSpawner> {
@@ -106,10 +106,9 @@ const getNodeErrorCode = (error: unknown): string | null => {
   return null;
 };
 
-export class WatchdogConfigService extends Context.Service<
-  WatchdogConfigService,
-  WatchdogConfig
->()("zed-memory-watchdog/services/WatchdogConfigService") {}
+export class WatchdogConfigService extends Context.Service<WatchdogConfigService, WatchdogConfig>()(
+  "zed-memory-watchdog/services/WatchdogConfigService",
+) {}
 
 const FRONTMOST_APP_JXA = [
   'ObjC.import("AppKit");',
@@ -140,14 +139,17 @@ export class ProcessMonitor extends Context.Service<
 >()("zed-memory-watchdog/services/ProcessMonitor") {
   static readonly live = Layer.effect(
     ProcessMonitor,
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const config = yield* WatchdogConfigService;
       const fs = yield* FileSystem.FileSystem;
       const pathService = yield* Path.Path;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const provideSpawner = Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner);
+      const provideSpawner = Effect.provideService(
+        ChildProcessSpawner.ChildProcessSpawner,
+        spawner,
+      );
 
-      const findZedProcessTree = Effect.fn("ProcessMonitor.findZedProcessTree")(function*() {
+      const findZedProcessTree = Effect.fn("ProcessMonitor.findZedProcessTree")(function* () {
         const psOutput = yield* runCommand("/bin/ps", ["-axo", "pid=,ppid=,args="]).pipe(
           provideSpawner,
         );
@@ -155,11 +157,11 @@ export class ProcessMonitor extends Context.Service<
         return findZedProcessTreeFromPs(entries, config.zedExecutablePath);
       });
 
-      const measureFootprint = Effect.fn("ProcessMonitor.measureFootprint")(function*(
+      const measureFootprint = Effect.fn("ProcessMonitor.measureFootprint")(function* (
         tree: ZedProcessTree,
       ) {
         return yield* Effect.scoped(
-          Effect.gen(function*() {
+          Effect.gen(function* () {
             const tempDir = yield* fs
               .makeTempDirectoryScoped({ prefix: "zed-watchdog-footprint-" })
               .pipe(
@@ -209,7 +211,7 @@ export class ProcessMonitor extends Context.Service<
         );
       });
 
-      const isPidAlive = Effect.fn("ProcessMonitor.isPidAlive")(function*(pid: number) {
+      const isPidAlive = Effect.fn("ProcessMonitor.isPidAlive")(function* (pid: number) {
         return yield* Effect.try({
           try: () => {
             process.kill(pid, 0);
@@ -255,12 +257,17 @@ export class SystemActivity extends Context.Service<
 >()("zed-memory-watchdog/services/SystemActivity") {
   static readonly live = Layer.effect(
     SystemActivity,
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const config = yield* WatchdogConfigService;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const provideSpawner = Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner);
+      const provideSpawner = Effect.provideService(
+        ChildProcessSpawner.ChildProcessSpawner,
+        spawner,
+      );
 
-      const isZedFrontmost = Effect.fn("SystemActivity.isZedFrontmost")(function*(mainPid: number) {
+      const isZedFrontmost = Effect.fn("SystemActivity.isZedFrontmost")(function* (
+        mainPid: number,
+      ) {
         const output = yield* runCommand("/usr/bin/osascript", [
           "-l",
           "JavaScript",
@@ -271,7 +278,7 @@ export class SystemActivity extends Context.Service<
         return info.bundleId === config.zedBundleId || info.pid === mainPid;
       });
 
-      const getHidIdleTimeMs = Effect.fn("SystemActivity.getHidIdleTimeMs")(function*() {
+      const getHidIdleTimeMs = Effect.fn("SystemActivity.getHidIdleTimeMs")(function* () {
         const output = yield* runCommand("/usr/bin/osascript", [
           "-l",
           "JavaScript",
@@ -298,12 +305,15 @@ export class ZedController extends Context.Service<
 >()("zed-memory-watchdog/services/ZedController") {
   static readonly live = Layer.effect(
     ZedController,
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const config = yield* WatchdogConfigService;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const provideSpawner = Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner);
+      const provideSpawner = Effect.provideService(
+        ChildProcessSpawner.ChildProcessSpawner,
+        spawner,
+      );
 
-      const requestGracefulQuit = Effect.fn("ZedController.requestGracefulQuit")(function*() {
+      const requestGracefulQuit = Effect.fn("ZedController.requestGracefulQuit")(function* () {
         yield* runCommand("/usr/bin/osascript", [
           "-e",
           "on run argv",
@@ -316,7 +326,7 @@ export class ZedController extends Context.Service<
         ]).pipe(provideSpawner);
       });
 
-      const relaunchInBackground = Effect.fn("ZedController.relaunchInBackground")(function*() {
+      const relaunchInBackground = Effect.fn("ZedController.relaunchInBackground")(function* () {
         yield* runCommand("/usr/bin/open", ["-g", "-b", config.zedBundleId]).pipe(provideSpawner);
       });
 
@@ -336,11 +346,14 @@ export class Notifier extends Context.Service<
 >()("zed-memory-watchdog/services/Notifier") {
   static readonly live = Layer.effect(
     Notifier,
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-      const provideSpawner = Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner);
+      const provideSpawner = Effect.provideService(
+        ChildProcessSpawner.ChildProcessSpawner,
+        spawner,
+      );
 
-      const notify = Effect.fn("Notifier.notify")(function*(title: string, message: string) {
+      const notify = Effect.fn("Notifier.notify")(function* (title: string, message: string) {
         yield* runCommand("/usr/bin/osascript", [
           "-e",
           "on run argv",
@@ -368,7 +381,7 @@ export class StateStore extends Context.Service<
 >()("zed-memory-watchdog/services/StateStore") {
   static readonly live = Layer.effect(
     StateStore,
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       const config = yield* WatchdogConfigService;
       const fs = yield* FileSystem.FileSystem;
       const pathService = yield* Path.Path;
@@ -381,7 +394,7 @@ export class StateStore extends Context.Service<
         });
       };
 
-      const load = Effect.fn("StateStore.load")(function*() {
+      const load = Effect.fn("StateStore.load")(function* () {
         const rawOption = yield* fs.readFileString(stateFilePath).pipe(
           Effect.map(Option.some),
           Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(Option.none())),
@@ -401,7 +414,7 @@ export class StateStore extends Context.Service<
         );
       });
 
-      const save = Effect.fn("StateStore.save")(function*(state: WatchdogState) {
+      const save = Effect.fn("StateStore.save")(function* (state: WatchdogState) {
         const serialized = yield* encodeWatchdogStateJson(state).pipe(
           Effect.map((json) => `${json}\n`),
           Effect.mapError(toStateStoreError),

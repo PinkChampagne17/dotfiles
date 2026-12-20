@@ -4,10 +4,7 @@ const windowsUpdateDomains = [
   "slscr.update.microsoft.com",
 ];
 
-const wingetDomains = [
-  "storeedgefd.dsx.mp.microsoft.com",
-  "cdn.winget.microsoft.com",
-]
+const wingetDomains = ["storeedgefd.dsx.mp.microsoft.com", "cdn.winget.microsoft.com"];
 
 function toDomainRule(url) {
   return `DOMAIN,${url},🔰国外流量`;

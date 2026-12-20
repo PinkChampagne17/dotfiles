@@ -39,8 +39,7 @@ const parseKeyValuePairs = (pairs: ReadonlyArray<string>): Readonly<Record<strin
 };
 
 const isDirectExecution =
-  process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isDirectExecution) {
   const [templatePath, targetPath, ...pairs] = process.argv.slice(2);

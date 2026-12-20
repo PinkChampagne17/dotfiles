@@ -6,10 +6,7 @@ import { makeLiveWatchdogLayer } from "./services.ts";
 import { runWatchdogOnce } from "./watchdog.ts";
 
 const command = makeWatchdogCommand((config) => {
-  return runWatchdogOnce().pipe(
-    Effect.asVoid,
-    Effect.provide(makeLiveWatchdogLayer(config)),
-  );
+  return runWatchdogOnce().pipe(Effect.asVoid, Effect.provide(makeLiveWatchdogLayer(config)));
 });
 
 const main = command.pipe(

@@ -258,9 +258,7 @@ describe("macOS system activity JSON parsers", () => {
   });
 
   it("fails with ParseError when idleSeconds JSON is invalid or negative", async () => {
-    const missingError = await Effect.runPromise(
-      parseHidIdleTimeJson("{}").pipe(Effect.flip),
-    );
+    const missingError = await Effect.runPromise(parseHidIdleTimeJson("{}").pipe(Effect.flip));
     assert.equal(missingError._tag, "ParseError");
     assert.equal(missingError.source, "coregraphics");
 
@@ -280,9 +278,7 @@ describe("macOS system activity JSON parsers", () => {
     );
 
     assert.deepEqual(
-      await Effect.runPromise(
-        parseFrontmostAppJson(JSON.stringify({ bundleId: null, pid: null })),
-      ),
+      await Effect.runPromise(parseFrontmostAppJson(JSON.stringify({ bundleId: null, pid: null }))),
       { bundleId: null, pid: null },
     );
 

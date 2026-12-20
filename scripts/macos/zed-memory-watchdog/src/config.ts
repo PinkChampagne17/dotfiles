@@ -21,9 +21,7 @@ export interface WatchdogConfig {
   readonly zedBundleId: string;
 }
 
-export const defaultWatchdogConfig = (
-  tmpDir: string = os.tmpdir(),
-): WatchdogConfig => {
+export const defaultWatchdogConfig = (tmpDir: string = os.tmpdir()): WatchdogConfig => {
   return {
     mainThresholdBytes: 8 * GIB,
     treeThresholdBytes: 16 * GIB,
@@ -69,9 +67,7 @@ const PositiveFiniteFromString = Schema.FiniteFromString.pipe(
   ),
 );
 
-const NonEmptyTrimmedString = Schema.Trim.pipe(
-  Schema.decodeTo(Schema.NonEmptyString),
-);
+const NonEmptyTrimmedString = Schema.Trim.pipe(Schema.decodeTo(Schema.NonEmptyString));
 
 const positiveNumberFlag = (options: {
   readonly name: string;
@@ -83,7 +79,9 @@ const positiveNumberFlag = (options: {
     Flag.withSchema(PositiveFinite),
     Flag.withFallbackConfig(Config.schema(PositiveFiniteFromString, options.env)),
     Flag.withDefault(options.defaultValue),
-    Flag.withDescription(`${options.description} (env: ${options.env}, default: ${options.defaultValue})`),
+    Flag.withDescription(
+      `${options.description} (env: ${options.env}, default: ${options.defaultValue})`,
+    ),
   );
 };
 

@@ -4,26 +4,22 @@
   "default_agent": "build",
   "agents": {
     "title": {
-      "model": "ai-gateway/gpt-6-luna",
+      "model": "ai-gateway/gpt-6-luna"
     },
     "general": {
-      "permissions": [
-        { "action": "subagent", "resource": "*", "effect": "allow" },
-      ],
+      "permissions": [{ "action": "subagent", "resource": "*", "effect": "allow" }]
     },
     "explore": {
       "model": "ai-gateway/gemini-4-hydrogen",
-      "permissions": [
-        { "action": "subagent", "resource": "*", "effect": "deny" },
-      ],
-    },
+      "permissions": [{ "action": "subagent", "resource": "*", "effect": "deny" }]
+    }
   },
   "experimental": {
-    "subagent_depth": 2,
+    "subagent_depth": 2
   },
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
-    { "action": "provider.use", "resource": "ai-gateway", "effect": "allow" },
+    { "action": "provider.use", "resource": "ai-gateway", "effect": "allow" }
   ],
   "model": "ai-gateway/gemini-4-neon",
   "providers": {
@@ -33,7 +29,7 @@
       "settings": {
         "apiKey": "{env:OPENAI_API_KEY}",
         "baseURL": "{env:OPENAI_BASE_URL}",
-        "encoding": "zstd",
+        "encoding": "zstd"
       },
       // AI Gateway model catalog: https://ai-gateway.vercel.sh/v1/models
       "models": {
@@ -45,12 +41,12 @@
             "output": 10,
             "cache": {
               "read": 0.1,
-              "write": 2.5,
-            },
+              "write": 2.5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -58,10 +54,10 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
           },
-          "compatibility": { "cacheFormat": "anthropic" },
+          "compatibility": { "cacheFormat": "anthropic" }
         },
         "claude-opus-5.5": {
           "modelID": "anthropic/claude-opus-5.5",
@@ -71,12 +67,12 @@
             "output": 20,
             "cache": {
               "read": 0.2,
-              "write": 5,
-            },
+              "write": 5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -84,10 +80,10 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
           },
-          "compatibility": { "cacheFormat": "anthropic" },
+          "compatibility": { "cacheFormat": "anthropic" }
         },
         "claude-fable-5.2": {
           "modelID": "anthropic/claude-fable-5.2",
@@ -97,12 +93,12 @@
             "output": 50,
             "cache": {
               "read": 1,
-              "write": 12.5,
-            },
+              "write": 12.5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -110,10 +106,10 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
           },
-          "compatibility": { "cacheFormat": "anthropic" },
+          "compatibility": { "cacheFormat": "anthropic" }
         },
         "deepseek-v4.1-flash-1214": {
           "modelID": "deepseek/deepseek-v4.1-flash-1214",
@@ -122,12 +118,12 @@
             "input": 0.25,
             "output": 1,
             "cache": {
-              "read": 0.005,
-            },
+              "read": 0.005
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 262144,
+            "output": 262144
           },
           "capabilities": {
             "tools": true,
@@ -135,9 +131,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["none", "low", "high", "max"],
-            },
-          },
+              "effort": ["none", "low", "high", "max"]
+            }
+          }
         },
         "gemini-4-carbon": {
           "modelID": "google/gemini-4-carbon",
@@ -146,12 +142,12 @@
             "input": 2,
             "output": 10,
             "cache": {
-              "read": 0.1,
-            },
+              "read": 0.1
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 1000000,
+            "output": 1000000
           },
           "capabilities": {
             "tools": true,
@@ -159,9 +155,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high"],
-            },
-          },
+              "effort": ["low", "medium", "high"]
+            }
+          }
         },
         "gemini-4-hydrogen": {
           "modelID": "google/gemini-4-hydrogen",
@@ -170,12 +166,12 @@
             "input": 1.5,
             "output": 7.5,
             "cache": {
-              "read": 0.075,
-            },
+              "read": 0.075
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 1000000,
+            "output": 1000000
           },
           "capabilities": {
             "tools": true,
@@ -183,9 +179,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh"],
-            },
-          },
+              "effort": ["low", "medium", "high", "xhigh"]
+            }
+          }
         },
         "gemini-4-neon": {
           "modelID": "google/gemini-4-neon",
@@ -194,12 +190,12 @@
             "input": 3,
             "output": 15,
             "cache": {
-              "read": 0.15,
-            },
+              "read": 0.15
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 1000000,
+            "output": 1000000
           },
           "capabilities": {
             "tools": true,
@@ -207,9 +203,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh"],
-            },
-          },
+              "effort": ["low", "medium", "high", "xhigh"]
+            }
+          }
         },
         "gpt-6.1-sol": {
           "modelID": "openai/gpt-6.1-sol",
@@ -219,12 +215,12 @@
             "output": 10,
             "cache": {
               "read": 0.1,
-              "write": 2.5,
-            },
+              "write": 2.5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -232,9 +228,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6.1-sol-fast": {
           "modelID": "openai/gpt-6.1-sol-fast",
@@ -244,12 +240,12 @@
             "output": 20,
             "cache": {
               "read": 0.2,
-              "write": 5,
-            },
+              "write": 5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -257,9 +253,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6.1-terra": {
           "modelID": "openai/gpt-6.1-terra",
@@ -269,12 +265,12 @@
             "output": 5,
             "cache": {
               "read": 0.05,
-              "write": 1.25,
-            },
+              "write": 1.25
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -282,9 +278,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6.1-terra-fast": {
           "modelID": "openai/gpt-6.1-terra-fast",
@@ -294,12 +290,12 @@
             "output": 10,
             "cache": {
               "read": 0.1,
-              "write": 2.5,
-            },
+              "write": 2.5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -307,9 +303,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6-astra": {
           "modelID": "openai/gpt-6-astra",
@@ -319,12 +315,12 @@
             "output": 50,
             "cache": {
               "read": 1,
-              "write": 12.5,
-            },
+              "write": 12.5
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -332,9 +328,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6-luna": {
           "modelID": "openai/gpt-6-luna",
@@ -344,12 +340,12 @@
             "output": 0.5,
             "cache": {
               "read": 0.01,
-              "write": 0.125,
-            },
+              "write": 0.125
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -357,9 +353,9 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
-            },
-          },
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"]
+            }
+          }
         },
         "gpt-6-luna-fast": {
           "modelID": "openai/gpt-6-luna-fast",
@@ -369,12 +365,12 @@
             "output": 1,
             "cache": {
               "read": 0.02,
-              "write": 0.25,
-            },
+              "write": 0.25
+            }
           },
           "limit": {
             "context": 1000000,
-            "output": 128000,
+            "output": 128000
           },
           "capabilities": {
             "tools": true,
@@ -382,12 +378,12 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["none", "low", "medium", "high", "xhigh", "max"],
-            },
-          },
-        },
-      },
-    },
+              "effort": ["none", "low", "medium", "high", "xhigh", "max"]
+            }
+          }
+        }
+      }
+    }
   },
   "compaction": {
     "auto": true,
@@ -398,14 +394,14 @@
     // buffer = 744000 keeps the trigger at ~256k.
     // Caveat: buffer is global, so a model with a different limit.context
     // shifts the trigger (e.g. a 2M window would trigger at 1256000).
-    "buffer": 744000,
+    "buffer": 744000
   },
   "mcp": {
     "servers": {
       "chrome-devtools": {
         "type": "local",
-        "command": ["pnpm", "dlx", "chrome-devtools-mcp@latest", "--isolated"],
-      },
-    },
-  },
+        "command": ["pnpm", "dlx", "chrome-devtools-mcp@latest", "--isolated"]
+      }
+    }
+  }
 }

@@ -187,7 +187,7 @@ const createHarness = (options: HarnessOptions = {}) => {
 
 const runOnceAtStartTime = (harness: ReturnType<typeof createHarness>) => {
   return Effect.runPromise(
-    Effect.gen(function*() {
+    Effect.gen(function* () {
       yield* TestClock.setTime(START_TIME_MS);
       return yield* runWatchdogOnce();
     }).pipe(Effect.provide(harness.layer)),
@@ -264,7 +264,7 @@ describe("runWatchdogOnce", () => {
       },
     });
 
-    const program = Effect.gen(function*() {
+    const program = Effect.gen(function* () {
       yield* TestClock.setTime(START_TIME_MS);
       const duringCooldown = yield* runWatchdogOnce();
       yield* TestClock.adjust(Duration.minutes(40));
@@ -289,7 +289,7 @@ describe("runWatchdogOnce", () => {
       hidIdleTimeMs: 2 * MINUTE_MS,
     });
 
-    const program = Effect.gen(function*() {
+    const program = Effect.gen(function* () {
       yield* TestClock.setTime(START_TIME_MS);
       const first = yield* runWatchdogOnce();
 
@@ -355,7 +355,7 @@ describe("runWatchdogOnce", () => {
       isPidAliveSequence: [true, true, false],
     });
 
-    const program = Effect.gen(function*() {
+    const program = Effect.gen(function* () {
       yield* TestClock.setTime(START_TIME_MS);
       const fiber = yield* runWatchdogOnce().pipe(Effect.forkChild);
       yield* TestClock.adjust(Duration.millis(500));
@@ -382,7 +382,7 @@ describe("runWatchdogOnce", () => {
 
     const runTimeout = (harness: ReturnType<typeof createHarness>) => {
       return Effect.runPromise(
-        Effect.gen(function*() {
+        Effect.gen(function* () {
           yield* TestClock.setTime(START_TIME_MS);
           const fiber = yield* runWatchdogOnce().pipe(Effect.forkChild);
           yield* TestClock.adjust(Duration.seconds(15));
@@ -397,7 +397,10 @@ describe("runWatchdogOnce", () => {
     assert.equal(freshHarness.getEffects().quitCalls, 1);
     assert.equal(freshHarness.getEffects().relaunchCalls, 0);
     assert.equal(freshHarness.getEffects().currentState.lastRestartAtMs, null);
-    assert.equal(freshHarness.getEffects().currentState.lastNotifyAtMs, START_TIME_MS + 15 * SECOND_MS);
+    assert.equal(
+      freshHarness.getEffects().currentState.lastNotifyAtMs,
+      START_TIME_MS + 15 * SECOND_MS,
+    );
 
     const recentNotifyAt = START_TIME_MS - 5 * MINUTE_MS;
     const cooledHarness = createHarness({
@@ -438,7 +441,7 @@ describe("runWatchdogOnce", () => {
       notifyError,
     });
     const timeoutResult = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         yield* TestClock.setTime(START_TIME_MS);
         const fiber = yield* runWatchdogOnce().pipe(Effect.forkChild);
         yield* TestClock.adjust(Duration.seconds(15));
@@ -472,7 +475,7 @@ describe("runWatchdogOnce", () => {
       quitError: makeCommandError("osascript", "quit failed"),
     });
     const quitError = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         yield* TestClock.setTime(START_TIME_MS);
         return yield* runWatchdogOnce().pipe(Effect.flip);
       }).pipe(Effect.provide(quitFailHarness.layer)),
@@ -488,7 +491,7 @@ describe("runWatchdogOnce", () => {
       relaunchError: makeCommandError("open", "open failed"),
     });
     const relaunchError = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         yield* TestClock.setTime(START_TIME_MS);
         return yield* runWatchdogOnce().pipe(Effect.flip);
       }).pipe(Effect.provide(relaunchFailHarness.layer)),
@@ -556,7 +559,7 @@ describe("StateStore.live", () => {
       Layer.merge(Logger.layer([])),
     );
 
-    const roundTrip = Effect.gen(function*() {
+    const roundTrip = Effect.gen(function* () {
       const store = yield* StateStore;
       const initial = yield* store.load();
       const updated: WatchdogState = {
@@ -577,7 +580,7 @@ describe("StateStore.live", () => {
     const statePath = path.join(tempDir, "state.json");
     await fs.writeFile(statePath, "{invalid json", "utf8");
     const recoveredSyntax = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const store = yield* StateStore;
         return yield* store.load();
       }).pipe(Effect.provide(storeLayer)),
@@ -590,7 +593,7 @@ describe("StateStore.live", () => {
       "utf8",
     );
     const recoveredSchema = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const store = yield* StateStore;
         return yield* store.load();
       }).pipe(Effect.provide(storeLayer)),
@@ -601,7 +604,7 @@ describe("StateStore.live", () => {
     await fs.rm(statePath, { force: true });
     await fs.mkdir(statePath);
     const readError = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const store = yield* StateStore;
         return yield* store.load().pipe(Effect.flip);
       }).pipe(Effect.provide(storeLayer)),
@@ -611,7 +614,7 @@ describe("StateStore.live", () => {
     // Rename failure (target is a non-empty directory) -> StateStoreError + no orphan .tmp file
     await fs.writeFile(path.join(statePath, "blocker"), "x", "utf8");
     const saveError = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const store = yield* StateStore;
         return yield* store.save(EMPTY_WATCHDOG_STATE).pipe(Effect.flip);
       }).pipe(Effect.provide(storeLayer)),

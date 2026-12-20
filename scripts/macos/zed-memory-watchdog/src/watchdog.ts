@@ -66,8 +66,7 @@ export type WatchdogOutcome =
     };
 
 export type ActiveUserCheck =
-  | { readonly isFrontmost: false }
-  | { readonly isFrontmost: true; readonly hidIdleTimeMs: number };
+  { readonly isFrontmost: false } | { readonly isFrontmost: true; readonly hidIdleTimeMs: number };
 
 export type ActiveUserDecision =
   | {
@@ -92,10 +91,7 @@ function* exceededTriggerReasons(
   }
 }
 
-const formatMemorySummary = (
-  footprint: FootprintMeasurement,
-  processCount: number,
-): string => {
+const formatMemorySummary = (footprint: FootprintMeasurement, processCount: number): string => {
   return `main=${formatBytesAsGiB(footprint.mainBytes)}, tree=${formatBytesAsGiB(footprint.treeBytes)} (${processCount} procs)`;
 };
 
@@ -139,7 +135,7 @@ const evaluateActiveUserDecision = (params: {
   return { _tag: "Restart" };
 };
 
-const waitForProcessExit = Effect.fn("waitForProcessExit")(function*(
+const waitForProcessExit = Effect.fn("waitForProcessExit")(function* (
   mainPid: number,
   timeoutMs: number,
   pollIntervalMs: number,
@@ -157,7 +153,7 @@ const waitForProcessExit = Effect.fn("waitForProcessExit")(function*(
   return Option.isSome(exited);
 });
 
-export const runWatchdogOnce = Effect.fn("runWatchdogOnce")(function*() {
+export const runWatchdogOnce = Effect.fn("runWatchdogOnce")(function* () {
   const config = yield* WatchdogConfigService;
   const processMonitor = yield* ProcessMonitor;
   const systemActivity = yield* SystemActivity;
@@ -165,7 +161,7 @@ export const runWatchdogOnce = Effect.fn("runWatchdogOnce")(function*() {
   const notifier = yield* Notifier;
   const stateStore = yield* StateStore;
 
-  const tryNotify = Effect.fnUntraced(function*(message: string) {
+  const tryNotify = Effect.fnUntraced(function* (message: string) {
     return yield* notifier.notify(NOTIFICATION_TITLE, message).pipe(
       Effect.as(true),
       Effect.catchTag("CommandError", (error) => {

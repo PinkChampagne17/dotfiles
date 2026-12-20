@@ -39,9 +39,7 @@ const textStream = (text: string) => {
   return Stream.make(new TextEncoder().encode(text));
 };
 
-const makeMockSpawnerLayer = (
-  handler: (cmd: RecordedCommand) => MockCommandResponse,
-) => {
+const makeMockSpawnerLayer = (handler: (cmd: RecordedCommand) => MockCommandResponse) => {
   const calls: Array<RecordedCommand> = [];
 
   const spawner = ChildProcessSpawner.make((command) => {
@@ -112,7 +110,7 @@ describe("ProcessMonitor.live", () => {
     });
 
     const result = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const monitor = yield* ProcessMonitor;
         return yield* monitor.measureFootprint({ mainPid: 1000, allPids: [1000, 1001] });
       }).pipe(Effect.provide(makeMonitorLayer(mock.layer))),
@@ -126,9 +124,12 @@ describe("ProcessMonitor.live", () => {
   });
 
   it("handles footprint exit code 66 as none and fails with CommandError on other non-zero exits", async () => {
-    const exit66Mock = makeMockSpawnerLayer(() => ({ exitCode: 66, stderr: "No matching processes" }));
+    const exit66Mock = makeMockSpawnerLayer(() => ({
+      exitCode: 66,
+      stderr: "No matching processes",
+    }));
     const exit66Result = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const monitor = yield* ProcessMonitor;
         return yield* monitor.measureFootprint({ mainPid: 1000, allPids: [1000, 1001] });
       }).pipe(Effect.provide(makeMonitorLayer(exit66Mock.layer))),
@@ -137,7 +138,7 @@ describe("ProcessMonitor.live", () => {
 
     const exit1Mock = makeMockSpawnerLayer(() => ({ exitCode: 1, stderr: "permission denied" }));
     const exit1Error = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const monitor = yield* ProcessMonitor;
         return yield* monitor
           .measureFootprint({ mainPid: 1000, allPids: [1000] })
@@ -156,7 +157,7 @@ describe("ProcessMonitor.live", () => {
     const exitedPid = Number(exitedChild.stdout.trim());
 
     const [selfAlive, exitedAlive] = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const monitor = yield* ProcessMonitor;
         return [
           yield* monitor.isPidAlive(process.pid),
@@ -174,14 +175,19 @@ describe("SystemActivity.live", () => {
   it("handles null frontmost app, bundleId matches, pid-only matches, and non-Zed frontmost apps", async () => {
     const configLayer = Layer.succeed(WatchdogConfigService, defaultWatchdogConfig("/tmp"));
 
-    const runFrontmost = async (payload: { bundleId: string | null; pid: number | null }, mainPid = 59610) => {
+    const runFrontmost = async (
+      payload: { bundleId: string | null; pid: number | null },
+      mainPid = 59610,
+    ) => {
       const mock = makeMockSpawnerLayer(() => ({ stdout: `${JSON.stringify(payload)}\n` }));
       return Effect.runPromise(
-        Effect.gen(function*() {
+        Effect.gen(function* () {
           const activity = yield* SystemActivity;
           return yield* activity.isZedFrontmost(mainPid);
         }).pipe(
-          Effect.provide(SystemActivity.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer)))),
+          Effect.provide(
+            SystemActivity.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer))),
+          ),
         ),
       );
     };
@@ -194,14 +200,18 @@ describe("SystemActivity.live", () => {
 
   it("decodes HID idle time from CoreGraphics JSON output", async () => {
     const configLayer = Layer.succeed(WatchdogConfigService, defaultWatchdogConfig("/tmp"));
-    const mock = makeMockSpawnerLayer(() => ({ stdout: `${JSON.stringify({ idleSeconds: 12.75 })}\n` }));
+    const mock = makeMockSpawnerLayer(() => ({
+      stdout: `${JSON.stringify({ idleSeconds: 12.75 })}\n`,
+    }));
 
     const idleMs = await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const activity = yield* SystemActivity;
         return yield* activity.getHidIdleTimeMs();
       }).pipe(
-        Effect.provide(SystemActivity.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer)))),
+        Effect.provide(
+          SystemActivity.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer))),
+        ),
       ),
     );
 
@@ -215,12 +225,14 @@ describe("ZedController.live", () => {
     const mock = makeMockSpawnerLayer(() => ({ exitCode: 0 }));
 
     await Effect.runPromise(
-      Effect.gen(function*() {
+      Effect.gen(function* () {
         const controller = yield* ZedController;
         yield* controller.requestGracefulQuit();
         yield* controller.relaunchInBackground();
       }).pipe(
-        Effect.provide(ZedController.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer)))),
+        Effect.provide(
+          ZedController.live.pipe(Layer.provide(Layer.merge(configLayer, mock.layer))),
+        ),
       ),
     );
 
@@ -249,7 +261,11 @@ describe("CLI entrypoint smoke test", () => {
     try {
       await execFileAsync(process.execPath, [cliPath, "--definitely-unknown"]);
     } catch (error) {
-      const execErr = error as { readonly code?: number; readonly stderr?: string; readonly stdout?: string };
+      const execErr = error as {
+        readonly code?: number;
+        readonly stderr?: string;
+        readonly stdout?: string;
+      };
       failedExitCode = typeof execErr.code === "number" ? execErr.code : 1;
       failedStderr = `${execErr.stderr ?? ""}${execErr.stdout ?? ""}`;
     }
