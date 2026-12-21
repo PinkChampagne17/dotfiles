@@ -10,7 +10,7 @@
       "permissions": [{ "action": "subagent", "resource": "*", "effect": "allow" }]
     },
     "explore": {
-      "model": "ai-gateway/gemini-4-hydrogen",
+      "model": "ai-gateway/gemini-helium",
       "permissions": [{ "action": "subagent", "resource": "*", "effect": "deny" }]
     }
   },
@@ -159,9 +159,9 @@
             }
           }
         },
-        "gemini-4-hydrogen": {
-          "modelID": "google/gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
+        "gemini-helium": {
+          "modelID": "google/gemini-helium",
+          "name": "Gemini Helium",
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -179,7 +179,7 @@
             "output": ["text"],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh"]
+              "effort": ["minimal", "low", "medium", "high", "xhigh"]
             }
           }
         },
